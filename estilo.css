@@ -1,0 +1,492 @@
+/*Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Añadido: variables globales de color y sombras (version oscura) */
+:root {
+    --color-body-top: #071229;
+    --color-body-bottom: #0b2440;
+    --color-accent: #1f6fa4;
+    --color-accent-dark: #0f4a71;
+    --shadow-soft: 0 8px 24px rgba(0,0,0,0.45);
+    --card-dark: #07243a;
+    --card-border: #15324b;
+    --title-green: #49d176;
+}
+
+/* Estilos generales: fondo oscuro */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, var(--color-body-top) 0%, var(--color-body-bottom) 100%);
+    color: #e6f7ff;
+    line-height: 1.6;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+}
+
+/* Cabecera más acorde */
+header {
+    background: linear-gradient(120deg, var(--color-accent-dark), var(--color-accent));
+    color: #e9f7ee;
+    box-shadow: var(--shadow-soft);
+    animation: fadeDown 0.8s ease both;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+/* Estructura principal */
+main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  max-width: none; 
+  margin: 0 2rem;  
+  padding: 3rem 2rem;
+  gap: 2.5rem;
+  animation: fadeUp 0.9s ease 0.1s both;
+}
+
+/* Contenedor de contenido principal */
+.contenido {
+    display: flex;
+    flex-direction:column ;
+    
+    gap: 1.5rem;
+}
+
+/* Nuevo: mostrar las secciones en una fila horizontal (ajustado) */
+.espadas {
+  display: flex;
+  flex-direction: row; /
+  flex-wrap: nowrap;   /
+  gap: 1.25rem;
+  align-items: flex-start;
+  justify-content: flex-start; 
+  overflow-x: auto;    
+  overflow-y: hidden;
+  padding: 1rem 0;
+  scroll-snap-type: x mandatory;
+}
+
+/* Cada sección estilo "tarjeta" oscura */
+.espadas section {
+    min-width: 240px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+
+    background: linear-gradient(180deg, var(--card-dark) 0%, #0a3450 100%);
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(2,12,28,0.6);
+    color: #dfffe6;
+    position: relative;
+}
+
+/* Títulos dentro de cada tarjeta: color verde y centrado */
+.espadas section h2 {
+    color: var(--title-green);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Imagen dentro de tarjeta: centrada y con pequeño borde */
+.espadas section img {
+    display: block;
+    margin: 0.35rem auto;
+    max-width: 96px;
+    width: 96px;
+    height: auto;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.02);
+    padding: 4px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+}
+
+/* Quitar apariencia previa conflictiva en section general */
+main > section {
+    background-color: #D1D3D4;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.8s ease both;
+}
+section:nth-of-type(1) { animation-delay: 0.15s; }
+section:nth-of-type(2) { animation-delay: 0.25s; }
+section:nth-of-type(3) { animation-delay: 0.35s; }
+section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(226, 161, 111, 0.18), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+section > * {
+    position: relative;
+    z-index: 1;
+}
+section:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+}
+section:hover::after {
+    opacity: 1;
+}
+
+/* Artículos */
+article {
+    margin-bottom: 1rem;
+    border-left: 8px solid #E2A16F;
+    padding-left: 1rem;
+}
+
+/* Artículos títulos */
+article h3 {
+    color: black;
+    margin-bottom: 0.5rem;
+}
+
+/* Aside */
+aside {
+    background-color: #D1D3D4;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--color-accent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 1s ease 0.4s both;
+}
+
+aside:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+aside h2 {
+    color: black;
+    margin-bottom: 1rem;
+}
+
+aside ul {
+    list-style: none;
+}
+
+aside ul li {
+    margin-bottom: 0.5rem;
+}
+
+aside ul li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    padding: 0.35rem 0.5rem;
+    border-radius: 8px;
+    transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+aside ul li a:hover {
+    text-decoration: underline;
+    background-color: rgba(226, 161, 111, 0.15);
+    transform: translateX(4px);
+}
+
+/* Pie de página */
+footer {
+    background-color: #86B0BD;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    animation: fadeUp 1s ease 0.5s both;
+}
+
+/* Nueva regla: la última sección dentro de .espadas ocupa todo el ancho (aparece debajo de la fila) */
+.espadas > section:last-of-type {
+    flex: 0 0 100%;
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* opcional: hacerla visualmente neutra frente a las tarjetas */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 1rem 0;
+}
+
+/* Ajuste para la imagen cuando está dentro de .espadas */
+.espadas > section:last-of-type .bottom-image {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 10px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+/* Ajustes responsivos */
+@media (max-width: 1024px) {
+    .bottom-image { width: 680px; }
+    .espadas section { min-width: 210px; }
+}
+
+@media (max-width: 768px) {
+    main { grid-template-columns: 1fr; padding: 2rem 1rem; }
+    aside { order: -1; }
+    .espadas section { min-width: 170px; }
+    .bottom-image { width: 100%; }
+}
+
+/* Animaciones */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Preferencias de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+.formulario {
+    background: linear-gradient(180deg, var(--card-dark) 0%, #0a3450 100%);
+    width: 90%;
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+    color: #e6f7ff;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var(--title-green);
+}
+
+.formulario input[type="Arma"],
+.formulario input[type="Armadura"],
+.formulario input[type="Item"],
+.formulario select {
+    width: 100%;
+    padding: 0.6rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background-color: #0b2440;
+    color: #e6f7ff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 6px rgba(31, 111, 164, 0.6);
+    background-color: #102e4a;
+}
+
+.grupo-opciones {
+    margin-bottom: 1rem;
+}
+
+.grupo-opciones p {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: var(--title-green);
+}
+
+.grupo-opciones label {
+    display: block;
+    font-weight: normal;
+    margin-bottom: 0.3rem;
+    color: #dfffe6;
+}
+
+.formulario button {
+    width: 100%;
+    background: linear-gradient(120deg, var(--color-accent-dark), var(--color-accent));
+    color: #e9f7ee;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+.formulario button:hover {
+    background: linear-gradient(120deg, var(--color-accent), var(--title-green));
+    transform: translateY(-2px);
+}
+.tarjeta {
+    background: linear-gradient(180deg, var(--card-dark) 0%, #0a3450 100%);
+    border: 2px solid var(--card-border);
+    color: var(--title-green);
+    font-weight: bold;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    width: fit-content;
+    max-width: 90%;
+    margin: 1rem auto;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+}/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables globales del tema oscuro */
+:root {
+  --color-body-top: #071229;
+  --color-body-bottom: #0b2440;
+  --color-accent: #1f6fa4;
+  --color-accent-dark: #0f4a71;
+  --shadow-soft: 0 8px 24px rgba(0,0,0,0.45);
+  --card-dark: #07243a;
+  --card-border: #15324b;
+  --title-green: #49d176;
+}
+
+/* Fondo general */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, var(--color-body-top) 0%, var(--color-body-bottom) 100%);
+  color: #e6f7ff;
+  line-height: 1.6;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera */
+header {
+  background: linear-gradient(120deg, var(--color-accent-dark), var(--color-accent));
+  color: #e9f7ee;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: var(--shadow-soft);
+  animation: fadeDown 0.8s ease both;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #fff;
+}
+
+header nav {
+  margin-top: 1rem;
+}
+
+header nav a {
+  color: #dfffe6;
+  text-decoration: none;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: var(--title-green);
+}
+
+/* Sección principal */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  flex-grow: 1;
+  animation: fadeUp 0.8s ease both;
+}
+
+/* Tarjeta de presentación */
+section {
+  background: linear-gradient(180deg, var(--card-dark) 0%, #0a3450 100%);
+  border: 2px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  animation: fadeUp 1s ease both;
+}
+
+section h1 {
+  color: var(--title-green);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+section p {
+  font-size: 1.1rem;
+  color: #e6f7ff;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+/* Pie opcional */
+footer {
+  text-align: center;
+  color: #9ed2ff;
+  padding: 1rem;
+  font-size: 0.9rem;
+  background-color: #0b2440;
+  border-top: 1px solid var(--card-border);
+}
+
+/* Animaciones */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
